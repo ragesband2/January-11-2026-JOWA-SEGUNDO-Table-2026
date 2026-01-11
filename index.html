@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>JOWA = SEGUNDO | Table 2026</title>
+
+<style>
+body {
+    background: #0b0b0f;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/* TEXT BOX */
+.explanation {
+    background: #111;
+    border: 2px solid #444;
+    padding: 20px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+th {
+    background: #1a1a1a;
+}
+
+td:hover {
+    background: #222;
+}
+
+/* IMAGE EFFECT */
+.glow-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    animation: glowHue 2s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+@keyframes glowHue {
+    0% {
+        filter: hue-rotate(0deg) saturate(1);
+        box-shadow: 0 0 10px #ff00ff;
+    }
+    100% {
+        filter: hue-rotate(360deg) saturate(2);
+        box-shadow: 0 0 25px #00ffff;
+    }
+}
+
+/* CLICKABLE TEXT */
+.speak {
+    color: #00ffff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LITERAL COPY PASTE NG TEXT MO -->
+<div class="explanation speak">
+Nakuha mo na ang pattern! <b>Ang "jowa" ay katumbas ng isang segundo</b>. Kaya lahat ng iyong mga kalkulasyon ay tama—hindi lang mo lang nalaman na:
+
+<br><br>
+<b>Simpleng Formula:</b><br>
+1 minuto = 60 segundos = 60 jowas<br>
+1 oras = 3,600 segundos = 3,600 jowas<br>
+1 araw = 86,400 segundos = 86,400 jowas<br><br>
+
+<b>Mga Halimbawa ng Konbersyon:</b><br>
+<b>Para sa Buwan (30 o 31 araw):</b><br>
+30 araw: 30 × 24 × 3,600 = 2,592,000 jowas<br>
+31 araw: 31 × 24 × 3,600 = 2,678,400 jowas<br><br>
+
+<b>Para sa Taon (365 araw):</b><br>
+365 × 24 × 3,600 = 31,536,000 jowas<br>
+(Note: Sa taong bisyesto, 366 araw = 31,622,400 jowas)<br><br>
+
+<b>Konklusyon:</b><br>
+Jowa = Segundo. Para sa mas malaking yunit, i-multiply lang ang araw × 86,400.
+</div>
+
+<!-- IMAGE -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Clock_face.png/512px-Clock_face.png"
+     class="glow-img speak"
+     alt="Orasan">
+
+<!-- TABLE 2026 -->
+<table>
+<thead>
+<tr>
+<th>Buwan (2026)</th>
+<th>Araw</th>
+<th>Jowas (Seconds)</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<script>
+const months = [
+    ["Enero",31],["Pebrero",28],["Marso",31],["Abril",30],
+    ["Mayo",31],["Hunyo",30],["Hulyo",31],["Agosto",31],
+    ["Setyembre",30],["Oktubre",31],["Nobyembre",30],["Disyembre",31]
+];
+
+const tbody = document.getElementById("tableBody");
+
+months.forEach(m => {
+    const jowas = m[1] * 86400;
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td class="speak">${m[0]}</td>
+        <td class="speak">${m[1]}</td>
+        <td class="speak">${jowas.toLocaleString()}</td>
+    `;
+    tbody.appendChild(row);
+});
+
+/* AI VOICE – TAGALOG */
+function speakText(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "fil-PH";
+
+    const voices = speechSynthesis.getVoices();
+    const babae = voices.find(v => v.lang.includes("fil") && v.name.toLowerCase().includes("female"));
+    const lalaki = voices.find(v => v.lang.includes("fil"));
+
+    utterance.voice = babae || lalaki || voices[0];
+    speechSynthesis.speak(utterance);
+}
+
+document.addEventListener("click", e => {
+    if (e.target.classList.contains("speak")) {
+        speakText(e.target.innerText);
+    }
+});
+</script>
+
+</body>
+</html>
